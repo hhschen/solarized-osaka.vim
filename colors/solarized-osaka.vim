@@ -47,6 +47,12 @@ if mode ==# 'truecolor' && has('termguicolors') && !has('gui_running')
   set termguicolors
 endif
 
+# Apple Terminal 不支援 SGR 58（底線顏色），會把 ESC[58;2;r;g;bm 拆開誤讀成
+# dim + 背景色（例如 red #dc312e → 46 = 青色背景）。清掉 t_8u 就不會送出。
+if $TERM_PROGRAM ==# 'Apple_Terminal' && !has('gui_running')
+  &t_8u = ''
+endif
+
 # ---------------------------------------------------------------------------
 # Palatte：[GUI hex, 256 , ANSI 16 ]
 # ---------------------------------------------------------------------------
@@ -212,6 +218,24 @@ Hi('Underlined',     'violet',  'none',       'underline')
 Hi('Ignore',         'none',    'none',       'NONE')
 Hi('Error',          'red',     'none',       'bold')
 Hi('Todo',           'violet',  'none',       'bold')
+
+# ---------------------------------------------------------------------------
+# Plugins
+# ---------------------------------------------------------------------------
+# yegappan/lsp：預設 virtual text 連到 SpellBad（undercurl + guisp），改成純前景色
+Hi('LspDiagVirtualTextError',   'red',    'none', it)
+Hi('LspDiagVirtualTextWarning', 'yellow', 'none', it)
+Hi('LspDiagVirtualTextInfo',    'blue',   'none', it)
+Hi('LspDiagVirtualTextHint',    'cyan',   'none', it)
+Hi('LspDiagInlineError',        'none',   'none', 'undercurl', 'red')
+Hi('LspDiagInlineWarning',      'none',   'none', 'undercurl', 'yellow')
+Hi('LspDiagInlineInfo',         'none',   'none', 'undercurl', 'blue')
+Hi('LspDiagInlineHint',         'none',   'none', 'undercurl', 'cyan')
+Hi('LspDiagSignErrorText',      'red',    'none', 'bold')
+Hi('LspDiagSignWarningText',    'yellow', 'none', 'bold')
+Hi('LspDiagSignInfoText',       'blue',   'none', 'bold')
+Hi('LspDiagSignHintText',       'cyan',   'none', 'bold')
+highlight! link LspDiagLine NONE
 
 # ---------------------------------------------------------------------------
 # Enhance some language
